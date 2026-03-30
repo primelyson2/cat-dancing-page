@@ -1,0 +1,321 @@
+/* ===== Global Reset & Variables ===== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --cat-orange: #ff8c42;
+  --cat-dark: #c96a1e;
+  --cat-light: #ffb347;
+  --pink: #ff6b9d;
+  --purple: #b07ee0;
+  --bg-dark: #1a0a2e;
+  --bg-mid: #2d1b5e;
+  --stage-color: #3d2080;
+  --note-color: #ffd700;
+  --text-glow: #ffffff;
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, var(--bg-dark), var(--bg-mid), #1e3a5f);
+  background-size: 400% 400%;
+  animation: bgPulse 8s ease infinite;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow-x: hidden;
+  color: white;
+}
+
+/* ===== Page Header ===== */
+.page-header {
+  text-align: center;
+  margin-bottom: 20px;
+  z-index: 10;
+}
+
+.page-header h1 {
+  font-size: clamp(1.8rem, 5vw, 3rem);
+  font-weight: 900;
+  letter-spacing: 2px;
+  text-shadow: 0 0 20px rgba(255,255,255,0.5);
+  animation: rainbow 3s linear infinite;
+}
+
+.page-header p {
+  font-size: clamp(0.9rem, 2vw, 1.1rem);
+  opacity: 0.8;
+  margin-top: 8px;
+}
+
+/* ===== Stage ===== */
+.stage {
+  position: relative;
+  width: clamp(280px, 80vw, 500px);
+  height: clamp(280px, 60vw, 420px);
+  background: radial-gradient(ellipse at center, var(--stage-color) 0%, #1a0a2e 70%);
+  border-radius: 50% 50% 10px 10px / 30% 30% 10px 10px;
+  border: 3px solid rgba(255,255,255,0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  box-shadow: 0 0 60px rgba(176, 126, 224, 0.4), inset 0 0 40px rgba(0,0,0,0.5);
+}
+
+/* 스포트라이트 */
+.spotlight {
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 120px;
+  height: 300px;
+  background: radial-gradient(ellipse at top, rgba(255,255,200,0.3) 0%, transparent 70%);
+  animation: spotlight 2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* ===== Stars Background ===== */
+.stars {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.star {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: white;
+  border-radius: 50%;
+  animation: sparkle 2s ease-in-out infinite;
+}
+
+/* ===== Music Notes ===== */
+.notes-container {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.note {
+  position: absolute;
+  font-size: 1.5rem;
+  color: var(--note-color);
+  opacity: 0;
+  text-shadow: 0 0 10px var(--note-color);
+}
+
+.note:nth-child(1) { left: 15%; bottom: 30%; animation: noteFloat 2s ease-out infinite; animation-delay: 0s; }
+.note:nth-child(2) { left: 75%; bottom: 40%; animation: noteFloat2 2.2s ease-out infinite; animation-delay: 0.5s; }
+.note:nth-child(3) { left: 30%; bottom: 25%; animation: noteFloat 2.5s ease-out infinite; animation-delay: 1s; }
+.note:nth-child(4) { left: 60%; bottom: 35%; animation: noteFloat2 2s ease-out infinite; animation-delay: 1.5s; }
+.note:nth-child(5) { left: 45%; bottom: 20%; animation: noteFloat 2.3s ease-out infinite; animation-delay: 0.8s; }
+
+/* ===== Cat SVG Container ===== */
+.cat-wrapper {
+  position: relative;
+  width: 180px;
+  height: 220px;
+  will-change: transform;
+}
+
+.cat-wrapper.dancing {
+  animation: dance 1.2s ease-in-out infinite;
+}
+
+.cat-wrapper.paused {
+  animation-play-state: paused;
+}
+
+/* 고양이 SVG 스타일 */
+.cat-svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 10px 20px rgba(0,0,0,0.5));
+}
+
+/* 꼬리 */
+.cat-tail {
+  transform-origin: 0% 0%;
+}
+.cat-wrapper.dancing .cat-tail {
+  animation: tailWag 0.6s ease-in-out infinite;
+}
+
+/* 귀 */
+.cat-ear-left, .cat-ear-right {
+  transform-origin: bottom center;
+}
+.cat-wrapper.dancing .cat-ear-left {
+  animation: earWiggle 0.8s ease-in-out infinite;
+}
+.cat-wrapper.dancing .cat-ear-right {
+  animation: earWiggle 0.8s ease-in-out infinite;
+  animation-delay: 0.4s;
+}
+
+/* 눈 */
+.cat-eye-left, .cat-eye-right {
+  transform-origin: center center;
+}
+.cat-wrapper.dancing .cat-eye-left,
+.cat-wrapper.dancing .cat-eye-right {
+  animation: blink 3s ease-in-out infinite;
+}
+
+/* ===== Controls ===== */
+.controls {
+  display: flex;
+  gap: 16px;
+  margin-top: 28px;
+  z-index: 10;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.btn {
+  padding: 14px 32px;
+  border: none;
+  border-radius: 50px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  letter-spacing: 1px;
+  outline: none;
+}
+
+.btn:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 3px;
+}
+
+.btn-play {
+  background: linear-gradient(135deg, var(--pink), var(--purple));
+  color: white;
+  box-shadow: 0 4px 20px rgba(255, 107, 157, 0.4);
+  animation: btnPulse 2s ease-in-out infinite;
+}
+
+.btn-play:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 8px 30px rgba(255, 107, 157, 0.6);
+}
+
+.btn-play:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.btn-speed {
+  background: rgba(255,255,255,0.15);
+  color: white;
+  border: 2px solid rgba(255,255,255,0.3);
+  backdrop-filter: blur(10px);
+}
+
+.btn-speed:hover {
+  background: rgba(255,255,255,0.25);
+  transform: translateY(-2px);
+}
+
+.btn-speed.active {
+  background: linear-gradient(135deg, #ffd700, #ff8c00);
+  border-color: transparent;
+  color: #1a0a2e;
+}
+
+/* ===== Status Text ===== */
+.status-text {
+  margin-top: 16px;
+  font-size: 1rem;
+  opacity: 0.7;
+  letter-spacing: 1px;
+  z-index: 10;
+}
+
+/* ===== Disco Ball ===== */
+.disco-ball {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 2rem;
+  z-index: 5;
+}
+.disco-ball.spinning {
+  animation: discoBall 3s linear infinite;
+  display: inline-block;
+}
+
+/* ===== Footer ===== */
+footer {
+  margin-top: 30px;
+  font-size: 0.8rem;
+  opacity: 0.4;
+  z-index: 10;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 480px) {
+  .stage {
+    width: 90vw;
+    height: 60vw;
+  }
+  .cat-wrapper {
+    width: 130px;
+    height: 160px;
+  }
+  .controls {
+    gap: 10px;
+  }
+  .btn {
+    padding: 12px 22px;
+    font-size: 0.9rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .stage {
+    width: 480px;
+    height: 380px;
+  }
+  .cat-wrapper {
+    width: 200px;
+    height: 240px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .stage {
+    width: 520px;
+    height: 420px;
+  }
+  .cat-wrapper {
+    width: 220px;
+    height: 260px;
+  }
+}
+
+/* ===== 속도 클래스 ===== */
+.speed-slow .cat-wrapper.dancing  { animation-duration: 2s; }
+.speed-slow .cat-tail             { animation-duration: 1.2s !important; }
+.speed-slow .cat-ear-left,
+.speed-slow .cat-ear-right        { animation-duration: 1.6s !important; }
+.speed-slow .note                 { animation-duration: 3.5s !important; }
+
+.speed-fast .cat-wrapper.dancing  { animation-duration: 0.5s; }
+.speed-fast .cat-tail             { animation-duration: 0.25s !important; }
+.speed-fast .cat-ear-left,
+.speed-fast .cat-ear-right        { animation-duration: 0.35s !important; }
+.speed-fast .note                 { animation-duration: 1s !important; }

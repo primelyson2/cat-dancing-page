@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🐱 Dancing Cat!</title>
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- 별 배경 -->
+  <div class="stars" id="stars"></div>
+
+  <!-- 헤더 -->
+  <header class="page-header">
+    <h1>🐱 Dancing Cat! 🐱</h1>
+    <p>고양이와 함께 신나게 춤춰요</p>
+  </header>
+
+  <!-- 스테이지 -->
+  <main id="stage" class="stage" role="main" aria-label="고양이 댄싱 스테이지">
+
+    <!-- 스포트라이트 -->
+    <div class="spotlight" aria-hidden="true"></div>
+
+    <!-- 디스코볼 -->
+    <div class="disco-ball" id="disco-ball" aria-hidden="true">🪩</div>
+
+    <!-- 음표들 -->
+    <div class="notes-container" aria-hidden="true">
+      <span class="note">♪</span>
+      <span class="note">♫</span>
+      <span class="note">♩</span>
+      <span class="note">♬</span>
+      <span class="note">♪</span>
+    </div>
+
+    <!-- 고양이 SVG -->
+    <div class="cat-wrapper paused" id="cat-wrapper" aria-label="춤추는 고양이">
+      <svg class="cat-svg" viewBox="0 0 180 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="귀여운 고양이">
+
+        <!-- 꼬리 -->
+        <g class="cat-tail">
+          <path d="M90 200 Q50 195 35 175 Q20 155 40 145 Q55 138 60 155 Q65 170 80 175 L90 180 Z"
+            fill="#c96a1e" stroke="#a05515" stroke-width="1.5" />
+          <path d="M90 198 Q55 193 40 172 Q28 155 44 148 Q55 142 58 158 Q63 172 80 177 Z"
+            fill="#ff8c42" />
+        </g>
+
+        <!-- 몸통 -->
+        <ellipse cx="90" cy="175" rx="52" ry="42" fill="#ff8c42" />
+        <ellipse cx="90" cy="175" rx="52" ry="42" fill="url(#bodyGradient)" />
+        <!-- 배 무늬 -->
+        <ellipse cx="90" cy="180" rx="28" ry="24" fill="#ffb347" opacity="0.7" />
+
+        <!-- 앞발 (왼) -->
+        <ellipse cx="55" cy="205" rx="16" ry="10" fill="#c96a1e" />
+        <ellipse cx="55" cy="205" rx="13" ry="8" fill="#ff8c42" />
+        <!-- 발가락 -->
+        <circle cx="47" cy="209" r="3" fill="#c96a1e" />
+        <circle cx="55" cy="211" r="3" fill="#c96a1e" />
+        <circle cx="63" cy="209" r="3" fill="#c96a1e" />
+
+        <!-- 앞발 (오른) -->
+        <ellipse cx="125" cy="205" rx="16" ry="10" fill="#c96a1e" />
+        <ellipse cx="125" cy="205" rx="13" ry="8" fill="#ff8c42" />
+        <!-- 발가락 -->
+        <circle cx="117" cy="209" r="3" fill="#c96a1e" />
+        <circle cx="125" cy="211" r="3" fill="#c96a1e" />
+        <circle cx="133" cy="209" r="3" fill="#c96a1e" />
+
+        <!-- 머리 -->
+        <circle cx="90" cy="110" r="58" fill="#ff8c42" />
+        <circle cx="90" cy="110" r="58" fill="url(#headGradient)" />
+
+        <!-- 왼쪽 귀 -->
+        <g class="cat-ear-left">
+          <polygon points="42,65 28,30 65,55" fill="#ff8c42" />
+          <polygon points="44,62 32,38 62,57" fill="#ffb6b6" />
+        </g>
+
+        <!-- 오른쪽 귀 -->
+        <g class="cat-ear-right">
+          <polygon points="138,65 152,30 115,55" fill="#ff8c42" />
+          <polygon points="136,62 148,38 118,57" fill="#ffb6b6" />
+        </g>
+
+        <!-- 얼굴 무늬 (이마) -->
+        <path d="M80,75 Q90,65 100,75" stroke="#c96a1e" stroke-width="2.5" fill="none" stroke-linecap="round" />
+        <path d="M85,70 Q90,60 95,70" stroke="#c96a1e" stroke-width="2" fill="none" stroke-linecap="round" />
+
+        <!-- 눈 흰자 (왼) -->
+        <ellipse class="cat-eye-left" cx="72" cy="105" rx="13" ry="14" fill="white" />
+        <!-- 눈동자 (왼) -->
+        <ellipse cx="74" cy="107" rx="8" ry="10" fill="#2d1b5e" />
+        <ellipse cx="74" cy="107" rx="5" ry="7" fill="#1a0a2e" />
+        <!-- 하이라이트 (왼) -->
+        <circle cx="70" cy="103" r="2.5" fill="white" />
+        <circle cx="76" cy="111" r="1.5" fill="white" opacity="0.7" />
+
+        <!-- 눈 흰자 (오른) -->
+        <ellipse class="cat-eye-right" cx="108" cy="105" rx="13" ry="14" fill="white" />
+        <!-- 눈동자 (오른) -->
+        <ellipse cx="106" cy="107" rx="8" ry="10" fill="#2d1b5e" />
+        <ellipse cx="106" cy="107" rx="5" ry="7" fill="#1a0a2e" />
+        <!-- 하이라이트 (오른) -->
+        <circle cx="102" cy="103" r="2.5" fill="white" />
+        <circle cx="108" cy="111" r="1.5" fill="white" opacity="0.7" />
+
+        <!-- 콧날 -->
+        <path d="M85,120 Q90,115 95,120" stroke="#c96a1e" stroke-width="1.5" fill="none" />
+
+        <!-- 코 -->
+        <polygon points="90,122 85,128 95,128" fill="#ff6b9d" />
+
+        <!-- 입 -->
+        <path d="M85,130 Q90,138 95,130" stroke="#c96a1e" stroke-width="2" fill="none" stroke-linecap="round" />
+        <path d="M90,138 Q85,145 80,140" stroke="#c96a1e" stroke-width="2" fill="none" stroke-linecap="round" />
+        <path d="M90,138 Q95,145 100,140" stroke="#c96a1e" stroke-width="2" fill="none" stroke-linecap="round" />
+
+        <!-- 수염 (왼) -->
+        <line x1="75" y1="127" x2="35" y2="120" stroke="#fff" stroke-width="1.5" opacity="0.8" />
+        <line x1="74" y1="130" x2="32" y2="130" stroke="#fff" stroke-width="1.5" opacity="0.8" />
+        <line x1="75" y1="133" x2="36" y2="140" stroke="#fff" stroke-width="1.5" opacity="0.8" />
+
+        <!-- 수염 (오른) -->
+        <line x1="105" y1="127" x2="145" y2="120" stroke="#fff" stroke-width="1.5" opacity="0.8" />
+        <line x1="106" y1="130" x2="148" y2="130" stroke="#fff" stroke-width="1.5" opacity="0.8" />
+        <line x1="105" y1="133" x2="144" y2="140" stroke="#fff" stroke-width="1.5" opacity="0.8" />
+
+        <!-- 볼 홍조 -->
+        <ellipse cx="62" cy="120" rx="12" ry="8" fill="#ff9999" opacity="0.4" />
+        <ellipse cx="118" cy="120" rx="12" ry="8" fill="#ff9999" opacity="0.4" />
+
+        <!-- 그라디언트 정의 -->
+        <defs>
+          <radialGradient id="headGradient" cx="40%" cy="35%">
+            <stop offset="0%" stop-color="#ffb347" stop-opacity="0.5" />
+            <stop offset="100%" stop-color="#c96a1e" stop-opacity="0.3" />
+          </radialGradient>
+          <radialGradient id="bodyGradient" cx="40%" cy="35%">
+            <stop offset="0%" stop-color="#ffb347" stop-opacity="0.4" />
+            <stop offset="100%" stop-color="#c96a1e" stop-opacity="0.3" />
+          </radialGradient>
+        </defs>
+      </svg>
+    </div>
+
+  </main>
+
+  <!-- 컨트롤 -->
+  <section class="controls" aria-label="애니메이션 컨트롤">
+    <button
+      class="btn btn-play"
+      id="btn-play"
+      aria-label="애니메이션 시작"
+      title="스페이스바로도 조작 가능"
+    >▶ 댄스 시작!</button>
+
+    <button class="btn btn-speed active" data-speed="slow" aria-label="느리게">🐢 느리게</button>
+    <button class="btn btn-speed" data-speed="normal" aria-label="보통 속도">😸 보통</button>
+    <button class="btn btn-speed" data-speed="fast" aria-label="빠르게">🚀 빠르게</button>
+  </section>
+
+  <p class="status-text" id="status-text" aria-live="polite">클릭하면 고양이가 춤춰요 🐱</p>
+
+  <footer>
+    <p>⌨️ Space 키로도 시작/정지 가능 | 🐱 Dancing Cat 2026</p>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
